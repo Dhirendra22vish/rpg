@@ -1,0 +1,378 @@
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(255, 96, 151, 0.08);
+  backdrop-filter: blur(12px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glowBg {
+  position: absolute;
+  top: -20%;
+  right: -20%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(255, 45, 85, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.heartIcon {
+  font-size: 32px;
+  animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.titleWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #ff2d55;
+  letter-spacing: 1px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.introText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--foreground);
+  position: relative;
+  z-index: 1;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 12px;
+  border-left: 3px solid var(--primary);
+  padding-left: 10px;
+}
+
+/* Mood scanner section styling */
+.scanSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen {
+  background: rgba(255, 96, 151, 0.08);
+  border: 1px solid rgba(255, 96, 151, 0.15);
+  border-radius: 16px;
+  padding: 20px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0) 50%, rgba(255, 96, 151, 0.08) 50%);
+  background-size: 100% 4px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.idleState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.idleHeart {
+  font-size: 24px;
+  animation: spin-pulse 3s linear infinite;
+}
+
+@keyframes spin-pulse {
+  0% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.2) rotate(180deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+.idleText {
+  font-size: 13px;
+  color: rgba(76, 17, 48, 0.65);
+}
+
+.scanningWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.scanText {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.pulseBar {
+  width: 70%;
+  height: 3px;
+  background: rgba(255, 96, 151, 0.12);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pulseBar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  height: 100%;
+  width: 40%;
+  background: var(--primary);
+  box-shadow: 0 0 8px var(--primary);
+  animation: scanning-bar 1.2s infinite ease-in-out;
+}
+
+@keyframes scanning-bar {
+  0% { left: -40%; }
+  100% { left: 100%; }
+}
+
+.moodResult {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  width: 100%;
+  animation: reveal 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.threatBadge {
+  font-size: 9px;
+  font-weight: 800;
+  background: rgba(255, 45, 85, 0.15);
+  border: 1px solid rgba(255, 45, 85, 0.3);
+  color: #ff527b;
+  padding: 3px 8px;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+}
+
+.moodText {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.5;
+}
+
+.scanBtn {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 96, 151, 0.25);
+  transition: all 0.2s;
+  letter-spacing: 0.5px;
+}
+
+.scanBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 45, 85, 0.5);
+}
+
+.scanBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Complaints Section */
+.complaintSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.complaintsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.complaintRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.complaintMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.complaintLabel {
+  font-size: 13px;
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.complaintValue {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.barTrack {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 96, 151, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  border-radius: 3px;
+  box-shadow: 0 0 6px rgba(255, 96, 151, 0.35);
+}
+
+/* Translator section */
+.translatorSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.helpText {
+  font-size: 12px;
+  color: rgba(76, 17, 48, 0.6);
+  margin-bottom: 12px;
+}
+
+.dictionaryList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dictItem {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 96, 151, 0.22);
+  border-radius: 12px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.phraseHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.originalPhrase {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.levelBadge {
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.badgeCrit {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+.badgeMed {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fbbf24;
+}
+
+.translationReveal {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  margin-top: 0;
+}
+
+.translationReveal span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.translationReveal p {
+  font-size: 13px;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+/* Hover reveal effect */
+.dictItem:hover {
+  background: rgba(255, 96, 151, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 4px 15px rgba(255, 96, 151, 0.08);
+}
+
+.dictItem:hover .translationReveal {
+  max-height: 60px;
+  opacity: 1;
+  margin-top: 10px;
+}
